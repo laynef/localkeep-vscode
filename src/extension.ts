@@ -5,11 +5,13 @@ import { findSageBinary, readDefaultModel, runCommand, listModels } from './lkCl
 import { buildContext, buildPrompt } from './contextBuilder';
 import { ChatPanel } from './chatPanel';
 import { SageStatusBar } from './statusBar';
+import { registerWorkflow } from './workflow';
 
 let statusBar: SageStatusBar;
 
 export function activate(ctx: vscode.ExtensionContext) {
   statusBar = new SageStatusBar(ctx);
+  registerWorkflow(ctx);
 
   ctx.subscriptions.push(
     vscode.commands.registerTextEditorCommand('lk.explain', async (editor) => {

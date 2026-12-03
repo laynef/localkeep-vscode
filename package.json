@@ -3,7 +3,7 @@
   "publisher": "localkeepai",
   "displayName": "Local Keep AI",
   "description": "Local-first AI coding assistant \u2014 1,000+ free models, no API key required",
-  "version": "1.0.2",
+  "version": "1.28.56",
   "icon": "media/lk-logo.png",
   "repository": {
     "type": "git",
@@ -37,7 +37,8 @@
   "scripts": {
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./"
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test tests/workflow.test.cjs"
   },
   "devDependencies": {
     "@types/vscode": "^1.85.0",
@@ -90,6 +91,11 @@
       {
         "command": "lk.runPrompt",
         "title": "Local Keep AI: Run Agentic Task...",
+        "category": "Local Keep AI"
+      },
+      {
+        "command": "lk.workflow",
+        "title": "Local Keep AI: Workflow (Plan, Approve, Run, Review, Resume, Undo)",
         "category": "Local Keep AI"
       }
     ],
@@ -171,6 +177,12 @@
           "description": "Override API base URL"
         }
       }
+    }
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Reviewed workflows require a trusted workspace."
     }
   }
 }
